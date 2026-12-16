@@ -158,7 +158,8 @@ export class OrdersService {
       })
       .from(orderItems)
       .where(eq(orderItems.orderId, orderId))
-      .orderBy(asc(orderItems.name));
+      // The order a checkout locks products in, so a cancel never deadlocks with one.
+      .orderBy(asc(orderItems.productId));
   }
 
   /** Why a conditional update changed nothing: 404 if the order isn't there (or isn't theirs), 409 otherwise. */
